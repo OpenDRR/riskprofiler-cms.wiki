@@ -19,3 +19,11 @@ Design diagram:
 
 * Direct view: https://app.diagrams.net/?src=about#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FOpenDRR%2Friskprofiler-cms%2Fmain%2Fdocs%2Friskprofiler-cms.drawio
 
+Notes to self:
+
+* `docker compose up`
+* `docker compose up wpcli` for quickly test after changing the `wpcli` service settings
+* `docker compose down -v`
+* Work being done in the experimental `automation-wip` branch
+
+Target finish date: June 3, 2021 (Sprint 35)
