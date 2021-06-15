@@ -14,3 +14,5 @@
 * [MySQL Connection Error: (2002) Connection refused · Issue #54 · nezhar/wordpress-docker-compose](https://github.com/nezhar/wordpress-docker-compose/issues/54)
 * [Docker Compose Wait for MySQL Container to be Ready: Easy Solution - Datanovia](https://www.datanovia.com/en/lessons/docker-compose-wait-for-container-using-wait-tool/docker-compose-wait-for-mysql-container-to-be-ready/)
 * [Docker wait for mysql to be ready and then load sql](https://gist.github.com/ricog/9e745cd79824bc360df14bdf95bb1f27)
+
+* [https://import.jekyllrb.com/docs/wordpressdotcom/ WordPress.com — jekyll-import • Import your old & busted site to Jekyll]
