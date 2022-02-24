@@ -121,7 +121,7 @@ What about built-in themes?
 * twentytwentyone theme: cannot see the menu that leads to Scenarios, Risks etc.
 * twentytwenty theme works!  The top menu actually show!
 
-## Not Found (403) error when accessing http://riskprofiler.demo/scenarios/
+## Not Found (404) error when accessing http://riskprofiler.demo/scenarios/
 
 (but top-level http://riskprofiler.demo/ directory works)
 
