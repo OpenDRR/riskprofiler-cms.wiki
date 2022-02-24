@@ -85,7 +85,7 @@ Pin-Priority: 1001
 
 which allows us to downgrade php-common from 2:92 (requiring PHP 8.1) to 2:76 (requiring PHP 7.4), which allows us to downgrade from libapache2-mod-php8.1 to libapache2-mod-php7.4 accordingly.
 
-### Solution 2:
+### Solution 2: Tweak PHP error reporting
 
 Prepend
 
@@ -95,7 +95,9 @@ error_reporting(E_ALL ^ E_DEPRECATED);
 
 to site/wp-includes/class-wp-theme.php
 
-### Solution 3
+Credit: [wordpress - Turn off deprecated errors in PHP 5.3 - Stack Overflow](https://stackoverflow.com/questions/2803772/turn-off-deprecated-errors-in-php-5-3)
+
+### Solution 3: `#[\ReturnTypeWillChange]`
 
 Add `#[\ReturnTypeWillChange]` attribute to the relevant class methods; see https://php.watch/versions/8.1/ReturnTypeWillChange
 
