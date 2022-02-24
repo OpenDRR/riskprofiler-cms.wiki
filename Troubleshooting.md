@@ -1,4 +1,10 @@
-# Troubleshooting
+# Troubleshooting WordPress in Docker container
+
+TODO
+
+# Troubleshooting WordPress on bare metal
+
+Tested on Debian GNU/Linux bookworm/sid in February 2022
 
 ## Fatal error: Uncaught mysqli_sql_exception
 
