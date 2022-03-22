@@ -1,6 +1,33 @@
 # Troubleshooting WordPress in Docker container
 
-TODO
+## Avoid conflict with existing ports
+
+1. Edit `.env` and add `WP_PORT=80` and `DB_PORT=3306` in the `.env` as default.
+2. Edit `docker-compose.yml` and replace the host ports with `${WP_PORT}` and `${DB_PORT}` variables:
+    ```yaml
+    Services:
+      wordpress:
+        ...
+        ports:
+          - ${IP}:${WP_PORT}:80
+        ...
+      db:
+        ...
+        ports:
+          - ${IP}:${DB_PORT}:3306
+        ...
+    ```
+3. End users may then change `.env` to avoid conflict with existing web server and MySQL/MariaDB ports on their host machine.
+
+## Enter into the running WordPress container to diagnose problems
+
+1. Run `docker compose up`
+2. Run `docker ps` to list running containers, and find the container name `riskprofiler-cms_wordpress_1`
+3. Run `docker exec -it riskprofiler-cms_wordpress_1 /bin/bash` to enter the running WordPress container.
+
+## Warning: mysqli_real_connect(): (HY000/2002): No such file or directory in /var/www/html/site/wp-includes/wp-db.php on line 1653
+
+While one can run `docker exec -it riskprofiler-cms_wordpress_1 /bin/bash` to examine /var/www/html/site/wp-includes/wp-db.php inside, there are very few tools available inside the container for any meaningful debugging.  Instead, with the volume mapping `./wp-app:/var/www/html` defined in docker-compose.yml, we could just debug with wp-app/site/wp-includes/wp-db.php instead, and any code changes are reflected on the website immediately.
 
 # Troubleshooting WordPress on bare metal
 
