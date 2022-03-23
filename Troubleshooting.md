@@ -29,6 +29,15 @@
 
 While one can run `docker exec -it riskprofiler-cms_wordpress_1 /bin/bash` to examine /var/www/html/site/wp-includes/wp-db.php inside, there are very few tools available inside the container for any meaningful debugging.  Instead, with the volume mapping `./wp-app:/var/www/html` defined in docker-compose.yml, we could just debug with wp-app/site/wp-includes/wp-db.php instead, and any code changes are reflected on the website immediately.
 
+Anyhow, it is likely that wp-app/site/wp-config.php is misconfigured, and it may be better to customize wp-app/site/wp-config.php with wp-config-docker.php as base instead.
+
+## How to log into Phpmyadmin?
+
+* Username: `root` (superuser account)
+* Password: Same as `MYSQL_ROOT_PASSWORD`, which is `DB_ROOT_PASSWORD` in .env because our docker-compose.yml says so.
+
+See the "Credentials" and "Environment variables summary" sections on <https://hub.docker.com/_/phpmyadmin> for more information.
+
 # Troubleshooting WordPress on bare metal
 
 Tested on Debian GNU/Linux bookworm/sid in February 2022
