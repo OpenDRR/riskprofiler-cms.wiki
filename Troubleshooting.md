@@ -125,6 +125,37 @@ define ( 'WP_CONTENT_URL', WP_SITEURL . WP_CONTENT_FOLDERNAME );
 define ( 'WP_DISABLE_FATAL_ERROR_HANDLER', true );
 ```
 
+After:
+
+```
+bash-5.1$ wp theme status
+2 installed themes:
+  A fw-child  1.0
+  P fw-parent 1.0
+
+Legend: A = Active, P = Parent
+bash-5.1$ wp theme list
++-----------+--------+--------+---------+
+| name      | status | update | version |
++-----------+--------+--------+---------+
+| fw-child  | active | none   | 1.0     |
+| fw-parent | parent | none   | 1.0     |
++-----------+--------+--------+---------+
+```
+
+and... Hurray!  http://riskprofiler.demo/ is working on my local machine!
+
+## Why is wp-app/wp-config.php generated when I run `docker compose up`?
+
+Examining <https://github.com/docker-library/wordpress>, we see:
+
+1. In Dockerfile:
+    ```Dockerfile
+    COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/
+    ```
+2. docker-entrypoint.sh tries to find wp-config-docker.php in wp-app/, then /usr/src/wordpress/
+
+
 ## How to log into Phpmyadmin?
 
 * Username: `root` (superuser account)
@@ -132,6 +163,14 @@ define ( 'WP_DISABLE_FATAL_ERROR_HANDLER', true );
 
 See the "Credentials" and "Environment variables summary" sections on <https://hub.docker.com/_/phpmyadmin> for more information.
 
+
+## env_FILE mentioned in wp-config-docker.php?
+
+Yes, putting something like wp-app/WORDPRESS_DB_HOST_FILE.txt with the content `db` inside, then adding `#WORDPRESS_DB_HOST_FILE=WORDPRESS_DB_HOST_FILE.txt` to `.env`, and setting `environment` in docker-docker.yml accordingly does work.
+
+We probably won't need it, but in case we do:
+
+* [how do you manage secret values with docker-compose v3.1? - Stack Overflow](https://stackoverflow.com/questions/42139605/how-do-you-manage-secret-values-with-docker-compose-v3-1)
 
 ***
 
