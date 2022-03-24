@@ -68,8 +68,6 @@ Workaround:
 
 Better solution: Find a way to change the host name and port in WordPress (using WP-CLI, Phpmyadmin or `mysql`?)
 
-## White screen (WSoD) Take #3
-
 Still not working!  :sob:
 
 Let's try firing up WP-CLI for debugging...
@@ -95,6 +93,36 @@ bash-5.1$ wp user list
 | 1  | phil       | phil         | phil@example | 2021-10-20 1 | administrator |
 |    |            |              | .com         | 3:23:53      |               |
 +----+------------+--------------+--------------+--------------+---------------+
+```
+
+## White screen (WSoD) Take #3
+
+```console
+bash-5.1$ wp theme status
+0 installed themes:
+
+Legend: 
+bash-5.1$ wp theme list
++------+--------+--------+---------+
+| name | status | update | version |
++------+--------+--------+---------+
++------+--------+--------+---------+
+```
+
+Oh.  Oh!  I copied wp-config-docker.php to wp-config.php, but did not add HabitatSeven’s customization to it, namely:
+
+```php
+define( 'WP_DEBUG_LOG', true );
+
+$protocol = 'http';
+if ( stripos ( $_SERVER['SERVER_PROTOCOL'], 'https' ) === 0 ) $protocol .= 's';
+
+define ( 'WP_CONTENT_FOLDERNAME', 'assets' );
+define ( 'WP_CONTENT_DIR', ABSPATH . WP_CONTENT_FOLDERNAME );
+define ( 'WP_SITEURL', $protocol . '://' . $_SERVER['HTTP_HOST'] . '/site/' );
+define ( 'WP_CONTENT_URL', WP_SITEURL . WP_CONTENT_FOLDERNAME );
+
+define ( 'WP_DISABLE_FATAL_ERROR_HANDLER', true );
 ```
 
 ## How to log into Phpmyadmin?
