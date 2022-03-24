@@ -27,9 +27,30 @@
 
 ## Warning: mysqli_real_connect(): (HY000/2002): No such file or directory in /var/www/html/site/wp-includes/wp-db.php on line 1653
 
-While one can run `docker exec -it riskprofiler-cms_wordpress_1 /bin/bash` to examine /var/www/html/site/wp-includes/wp-db.php inside, there are very few tools available inside the container for any meaningful debugging.  Instead, with the volume mapping `./wp-app:/var/www/html` defined in docker-compose.yml, we could just debug with wp-app/site/wp-includes/wp-db.php instead, and any code changes are reflected on the website immediately.
+Cause: wp-config.php provided upstream (e.g. HabitatSeven) is not configured for our Docker
 
-Anyhow, it is likely that wp-app/site/wp-config.php is misconfigured, and it may be better to customize wp-app/site/wp-config.php with wp-config-docker.php as base instead.
+Solution: Copy wp-config-docker.php to wp-app/site/wp-config.php, and maybe run `fromdos` or `dos2unix` to strip the trailing CR.  No other change is required.
+
+* wp-config-docker.php may be found in the top-level directory of https://github.com/docker-library/wordpress, or in /usr/src/wordpress/wp-config-docker.php inside the `wordpress` Docker image.
+* wp-config-docker.php inherited the CRLF line-endings from wp-config-sample.php from WordPress.
+
+> Note: One can run `docker exec -it riskprofiler-cms_wordpress_1 /bin/bash` to examine /var/www/html/site/wp-includes/wp-db.php inside, though very few tools are available.  Instead, with the volume mapping `./wp-app:/var/www/html` defined in docker-compose.yml, we could just debug e.g. wp-app/site/wp-includes/wp-db.php from the host machine, and any code changes are reflected on the website immediately.
+
+## White screen (WSoD) Take #1
+
+Symptom: The web page is rendered (actual HTML code returned), with `<title>` and all, but no actual content.
+
+Cause (in our case): Missing theme files: wp-app/site/assets/themes/fw-parent is a git submodule which has not been fetched.
+
+Solution: On OpenDRR/riskprofiler-cms, make sure both `.gitmodules` and `wp-app/.gitmodules` exist and point to the correct repos, and run `git submodule update --init --recursive`
+
+What about built-in themes?
+
+* twentytwentytwo theme requires WordPress 5.9+ and is incompatible with WordPress 5.8.x that RiskProfiler.ca is currently using
+* twentytwentyone theme: cannot see the menu that leads to Scenarios, Risks etc.
+* twentytwenty theme works!  The top menu actually show!
+
+## White screen (WSoD) Take #2
 
 ## How to log into Phpmyadmin?
 
@@ -37,6 +58,10 @@ Anyhow, it is likely that wp-app/site/wp-config.php is misconfigured, and it may
 * Password: Same as `MYSQL_ROOT_PASSWORD`, which is `DB_ROOT_PASSWORD` in .env because our docker-compose.yml says so.
 
 See the "Credentials" and "Environment variables summary" sections on <https://hub.docker.com/_/phpmyadmin> for more information.
+
+
+***
+
 
 # Troubleshooting WordPress on bare metal
 
