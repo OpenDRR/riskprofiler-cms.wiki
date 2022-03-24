@@ -52,6 +52,26 @@ What about built-in themes?
 
 ## White screen (WSoD) Take #2
 
+Still not working!  :cry:
+
+Cause: The hostname is set to riskprofiler.demo (port 80) in the database dump provided by HabitatSeven, but I did not set these properly.
+
+Solution:
+
+1. Run `sudo systemctl stop apache2` (on Linux), or stop your web server on port 80 using whatever means necessary.
+2. Run `docker compose down -v` where the `-v` must be used so that changes to the `.env` to actually take effect.  (Cached copy somewhere?  Not sure...)
+3. Edit `.env` and change `WP_PORT=1380` to `WP_PORT=80`, and set `IP=127.0.0.1` (in my case)
+4. Edit `/etc/hosts` and make sure there is something like `127.0.0.1    localhost riskprofiler.demo`
+5. Run `docker compose up`
+6. Import database by running `import-wp-db.sh` (which runs `source .env` and `mysql < wp_habitatseven_riskprofiler.sql`)
+7. Visit http://riskprofiler.demo/
+
+## White screen (WSoD) Take #3
+
+Still not working!  :sob:
+
+?
+
 ## How to log into Phpmyadmin?
 
 * Username: `root` (superuser account)
