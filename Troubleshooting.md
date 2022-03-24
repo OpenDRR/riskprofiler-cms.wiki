@@ -56,7 +56,7 @@ Still not working!  :cry:
 
 Cause: The hostname is set to riskprofiler.demo (port 80) in the database dump provided by HabitatSeven, but I did not set these properly.
 
-Solution:
+Workaround:
 
 1. Run `sudo systemctl stop apache2` (on Linux), or stop your web server on port 80 using whatever means necessary.
 2. Run `docker compose down -v` where the `-v` must be used so that changes to the `.env` to actually take effect.  (Cached copy somewhere?  Not sure...)
@@ -66,11 +66,36 @@ Solution:
 6. Import database by running `import-wp-db.sh` (which runs `source .env` and `mysql < wp_habitatseven_riskprofiler.sql`)
 7. Visit http://riskprofiler.demo/
 
+Better solution: Find a way to change the host name and port in WordPress (using WP-CLI, Phpmyadmin or `mysql`?)
+
 ## White screen (WSoD) Take #3
 
 Still not working!  :sob:
 
-?
+Let's try firing up WP-CLI for debugging...
+
+## How to get WP-CLI Docker to run?
+
+See the wonderful answer by vstm at https://stackoverflow.com/a/51001043/3451096:
+
+Edit docker-compose.yml and:
+
+1. Add `user: xfs` so the user ID in the `wordpress:cli` image matches that of www-data in the `wordpress` image.
+2. Add `command: "sleep 1h"` (or whatever command to keep the wpcli container up-and-running)
+
+To test:
+
+```console
+$ docker exec -it riskprofiler-cms_wpcli_1 /bin/bash
+bash-5.1$ wp user list
++----+------------+--------------+--------------+--------------+---------------+
+| ID | user_login | display_name | user_email   | user_registe | roles         |
+|    |            |              |              | red          |               |
++----+------------+--------------+--------------+--------------+---------------+
+| 1  | phil       | phil         | phil@example | 2021-10-20 1 | administrator |
+|    |            |              | .com         | 3:23:53      |               |
++----+------------+--------------+--------------+--------------+---------------+
+```
 
 ## How to log into Phpmyadmin?
 
