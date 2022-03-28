@@ -29,7 +29,7 @@
 
 Cause: wp-config.php provided upstream (e.g. HabitatSeven) is not configured for our Docker
 
-Solution: Copy wp-config-docker.php to wp-app/site/wp-config.php, and maybe run `fromdos` or `dos2unix` to strip the trailing CR.  No other change is required.
+Solution: Copy wp-config-docker.php to wp-app/site/wp-config.php, and maybe run `fromdos` or `dos2unix` to strip the trailing CR.  ~No other change is required.~
 
 * wp-config-docker.php may be found in the top-level directory of https://github.com/docker-library/wordpress, or in /usr/src/wordpress/wp-config-docker.php inside the `wordpress` Docker image.
 * wp-config-docker.php inherited the CRLF line-endings from wp-config-sample.php from WordPress.
@@ -171,6 +171,7 @@ Yes, putting something like wp-app/WORDPRESS_DB_HOST_FILE.txt with the content `
 We probably won't need it, but in case we do:
 
 * [how do you manage secret values with docker-compose v3.1? - Stack Overflow](https://stackoverflow.com/questions/42139605/how-do-you-manage-secret-values-with-docker-compose-v3-1)
+
 
 ***
 
