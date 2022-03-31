@@ -153,10 +153,20 @@ Examining <https://github.com/docker-library/wordpress>, we see:
     ```Dockerfile
     COPY --chown=www-data:www-data wp-config-docker.php /usr/src/wordpress/
     ```
-2. docker-entrypoint.sh tries to find wp-config-docker.php in wp-app/, then /usr/src/wordpress/
+2. docker-entrypoint.sh tries to find wp-config-docker.php in wp-app/, then in /usr/src/wordpress/ ... (TODO: what is the difference between the two?), then convert `'put your unique phrase here'` into actual random keys and salts.
 
+Note that since HabitatSeven has moved the website into the `site/` directory, WordPress actually tries to read from `wp-app/site/wp-config.php` rather than `wp-app/wp-config.php`, so, in OpenDRR/h7-riskprofiler, I have changed `site/wp-config.php` to a symlink pointing to `../wp-config.php` to take advantage of the random keys/salts in the generated wp-app/wp-config.php file.
 
-## How to log into Phpmyadmin?
+## How to sanitize db-backup/wp_habitatseven_riskprofiler.sql?
+
+For security and privacy reasons:
+
+* In the `wp_users` table, change the `'$P$Bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'` password hash to an empty string (`''`)
+* Replace all real email addresses with `admin@example.com`
+
+## How to log into phpMyAdmin?
+
+While phpMyAdmin shouldn’t be needed for our final workflow, it is definitely handy to have around for debugging.
 
 * Username: `root` (superuser account)
 * Password: Same as `MYSQL_ROOT_PASSWORD`, which is `DB_ROOT_PASSWORD` in .env because our docker-compose.yml says so.
