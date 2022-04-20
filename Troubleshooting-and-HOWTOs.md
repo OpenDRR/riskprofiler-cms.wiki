@@ -166,13 +166,14 @@ For security and privacy reasons:
 
 ## How to log into phpMyAdmin?
 
+* TL;DR: <http://localhost:8080/>, `root`, `password`
+
 While phpMyAdmin shouldn’t be needed for our final workflow, it is definitely handy to have around for debugging.
 
 * Username: `root` (superuser account)
 * Password: Same as `MYSQL_ROOT_PASSWORD`, which is `DB_ROOT_PASSWORD` in .env because our docker-compose.yml says so.
 
 See the "Credentials" and "Environment variables summary" sections on <https://hub.docker.com/_/phpmyadmin> for more information.
-
 
 ## env_FILE mentioned in wp-config-docker.php?
 
@@ -181,3 +182,37 @@ Yes, putting something like wp-app/WORDPRESS_DB_HOST_FILE.txt with the content `
 We probably won't need it, but in case we do:
 
 * [how do you manage secret values with docker-compose v3.1? - Stack Overflow](https://stackoverflow.com/questions/42139605/how-do-you-manage-secret-values-with-docker-compose-v3-1)
+
+## How to edit Simply Static settings with WP-CLI
+
+```
+$ wp option get simply-static
+array (
+  'destination_scheme' => '',
+  'destination_host' => '.',
+  'temp_files_dir' => '/Users/phil/Sites/habitatseven/riskprofiler/site/assets/plugins/simply-static/static-files/',
+  'additional_urls' => '',
+  'additional_files' => '',
+  'urls_to_exclude' => 
+  array (
+    'http://riskprofiler.demo/site/wp-json' => 
+    array (
+      'url' => 'http://riskprofiler.demo/site/wp-json',
+      'do_not_save' => '1',
+      'do_not_follow' => '1',
+    ),
+    'http://riskprofiler.demo/site/wp-login.php' => 
+    array (
+      'url' => 'http://riskprofiler.demo/site/wp-login.php',
+      'do_not_save' => '1',
+      'do_not_follow' => '1',
+    ),
+  ),
+  'delivery_method' => 'zip',
+  'local_dir' => '',
+  'relative_path' => '',
+  'destination_url_type' => 'offline',
+...
+```
+
+(to be continued)
