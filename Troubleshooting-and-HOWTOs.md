@@ -242,3 +242,7 @@ wp option patch update simply-static 'destination_url_type' 'offline'
     * Rationale: https://beta.riskprofiler.ca/ is served from AWS S3, and the most straightforward and safest way for the URLs to work is to link them to index.html instead of to the directory (which S3 denies access by default).
 
 (to be continued...)
+
+## Directories and IP address errors (Simply Static in Docker)
+
+![image](https://user-images.githubusercontent.com/1274764/164523147-90be6542-383f-482b-a7d3-a958e74012bd.png)
