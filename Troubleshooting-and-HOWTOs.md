@@ -1,5 +1,3 @@
-# Troubleshooting WordPress in Docker container
-
 ## Avoid conflict with existing ports
 
 1. Edit `.env` and add `WP_PORT=80` and `DB_PORT=3306` in the `.env` as default.
@@ -185,6 +183,8 @@ We probably won't need it, but in case we do:
 
 ## How to edit Simply Static settings with WP-CLI
 
+It seems easiest to use `wp option` (see <https://developer.wordpress.org/cli/commands/option/>) instead of trying to mess with the `mysql` command:
+
 ```
 $ wp option get simply-static
 array (
@@ -215,4 +215,30 @@ array (
 ...
 ```
 
-(to be continued)
+Desired settings:
+
+```
+  'temp_files_dir' => '/var/www/html/site/assets/plugins/simply-static/static-files/',
+  ...
+  'delivery_method' => 'local',
+  'local_dir' => '/var/www/html_static/',
+  'destination_url_type' => 'offline',
+```
+
+To update these _nested values_ in the `simply-static` option, we use the [`wp option patch`](https://developer.wordpress.org/cli/commands/option/patch/) commands:
+
+```
+wp option patch update simply-static 'temp_files_dir' '/var/www/html/site/assets/plugins/simply-static/static-files/'
+wp option patch update simply-static 'delivery_method' 'local'
+wp option patch update simply-static 'local_dir' '/var/www/html_static/'
+wp option patch update simply-static 'destination_url_type' 'offline'
+```
+
+(the quotation marks aren't needed, but they make it easier to read with my feeble eyes. 😄)
+
+## How to run Simply Static
+
+1. Choose **Save for offline use** (Convert all URLs for your WordPress site so that you can browse the site locally on your own computer without hosting it on a web server.)
+    * Rationale: https://beta.riskprofiler.ca/ is served from AWS S3, and the most straightforward and safest way for the URLs to work is to link them to index.html instead of to the directory (which S3 denies access by default).
+
+(to be continued...)
