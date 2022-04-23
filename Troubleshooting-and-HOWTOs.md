@@ -247,6 +247,31 @@ wp option patch update simply-static 'destination_url_type' 'offline'
 
 ![image](https://user-images.githubusercontent.com/1274764/164523147-90be6542-383f-482b-a7d3-a958e74012bd.png)
 
+### Unable to write to local_dir and temp_files_dir
+
+TODO:
+
+* Fix this heading
+* Document the changes to docker-compose.yml, and how the directories need to be created on the host and `chmod www-data:www-data` before hand.
+
+### Checking if WordPress can make requests to itself from `172.27.0.4`: Not a valid url
+
+Run `docker exec -it riskprofiler-cms_wordpress_1 /bin/bash`, and append the following line to /etc/hosts
+```
+172.27.0.4    riskprofiler.demo
+```
+
+TODO: Automate it
+
+## Using WP-CLI to run Simply Static with WP-Cron
+
+Does it work?
+
+```
+wp cron event list
+```
+
+wp_archive_creation_job_cron
 
 ## Docker Compose
 
@@ -265,4 +290,5 @@ Q: If a container ever becomes `unhealthy`, does it become `healthy` again?
 > Docker can’t be sure that taking action to fix the unhealthy container won’t make the situation worse, so it broadcasts that the container is unhealthy but leaves it running. The health check continues too, so if the failure is temporary and the next check passes, the container status flips to healthy again.
 (Chapter 8 "Supporting reliability with health checks and dependency checks", _Learn Docker in a Month of Lunches_ by Elton Stoneman, <https://livebook.manning.com/concept/docker/health-check>)
 
-Must set version to 3.9
+Notes:
+* Must set version to 3.9
