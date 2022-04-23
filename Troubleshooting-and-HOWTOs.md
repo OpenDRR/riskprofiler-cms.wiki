@@ -246,3 +246,23 @@ wp option patch update simply-static 'destination_url_type' 'offline'
 ## Directories and IP address errors (Simply Static in Docker)
 
 ![image](https://user-images.githubusercontent.com/1274764/164523147-90be6542-383f-482b-a7d3-a958e74012bd.png)
+
+
+## Docker Compose
+
+### `command`
+
+* https://docs.docker.com/compose/compose-file/compose-file-v3/#command
+* See also https://docs.docker.com/engine/reference/builder/#cmd
+
+### `healthcheck`
+
+* https://docs.docker.com/compose/compose-file/compose-file-v3/#healthcheck
+* https://docs.docker.com/engine/reference/builder/#healthcheck
+
+Q: If a container ever becomes `unhealthy`, does it become `healthy` again?
+
+> Docker can’t be sure that taking action to fix the unhealthy container won’t make the situation worse, so it broadcasts that the container is unhealthy but leaves it running. The health check continues too, so if the failure is temporary and the next check passes, the container status flips to healthy again.
+(Chapter 8 "Supporting reliability with health checks and dependency checks", _Learn Docker in a Month of Lunches_ by Elton Stoneman, <https://livebook.manning.com/concept/docker/health-check>)
+
+Must set version to 3.9
