@@ -21,9 +21,9 @@ Starting from where fix-website-for-static-hosting.sh left off:
 
 > DevTools failed to load source map: Could not load content for http://test.riskprofiler.local/site/assets/themes/fw-child/resources/css/highcharts.css.map: HTTP error: status code 404, net::ERR_HTTP_RESPONSE_CODE_FAILURE
 
-> DevTools failed to load source map: Could not load content for http://localhost:81/riskprofiler.local/site/assets/themes/fw-child/resources/vendor/Highcharts-9.3.3/code/highcharts.js.map: HTTP error: status code 404, net::ERR_HTTP_RESPONSE_CODE_FAILURE
+> DevTools failed to load source map: Could not load content for http://test.riskprofiler.local/site/assets/themes/fw-child/resources/vendor/Highcharts-9.3.3/code/highcharts.js.map: HTTP error: status code 404, net::ERR_HTTP_RESPONSE_CODE_FAILURE
 
-> DevTools failed to load source map: Could not load content for http://localhost:81/riskprofiler.local/site/assets/themes/fw-child/resources/vendor/Highcharts-9.3.3/code/modules/exporting.js.map: HTTP error: status code 404, net::ERR_HTTP_RESPONSE_CODE_FAILURE
+> DevTools failed to load source map: Could not load content for http://test.riskprofiler.local/site/assets/themes/fw-child/resources/vendor/Highcharts-9.3.3/code/modules/exporting.js.map: HTTP error: status code 404, net::ERR_HTTP_RESPONSE_CODE_FAILURE
 
 Solution: Add
 
@@ -40,7 +40,20 @@ Or: Can we tell Simply Static to include *.map files too?  To test.  (my last tr
 
 ## Wrong URLs
 
+> detail SIM9p0_CascadiaInterfaceBestFault - rp_scenarios.js:1117
+
+> Failed to load resource: the server responded with a status of 404 (Not Found)
+http://test.riskprofiler.local/site/assets/themes/fw-child/template/https://riskprofiler-demo-site/scenario/cascadia-interface-best-fault/
+
+> detail done - rp_scenarios.js:1172
+
+Thanks to the debug messages that HabitatSeven put in, I was able to zero in site/assets/themes/fw-child/resources/js/rp_scenarios.js Lines 1134-1137:
+
+```js
+                        // load the detail sidebar template
+
+                        $(document).profiler('get_sidebar', {
+                                url: plugin_settings.scenario.url,
 ```
-Failed to load resource: the server responded with a status of 404 (Not Found)
-http://test.riskprofiler.local/site/assets/themes/fw-child/template/https://remote-demo-site/scenario/cascadia-interface-best-fault/
-```
+
+where `plugin_settings.scenario.url` has the value `https://riskprofiler-demo-site/scenario/cascadia-interface-best-fault/`.
