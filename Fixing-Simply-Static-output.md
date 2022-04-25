@@ -109,4 +109,11 @@ Stop-gap solution:
 
 1. `mkdir -p scenario/{cascadia-interface-best-fault,georgia-strait,leech-river-full-fault,sidney,val-des-bois}`
 2. Fetch http://riskprofiler.demo/scenario/cascadia-interface-best-fault/ and save it as scenario/cascadia-interface-best-fault/index.html.  Repeat for georgia-strait, leech-river-full-fault, sidney, and val-des-bois
+    ```
+    for i in $(find scenario/* -type d); do curl -o "$i/index.html" http://riskprofiler.demo/$i/; done
+    ```
 3. Append `index.html` to the URLs in `url` in `data-scenario` in site/assets/themes/fw-child/template/scenarios/items.php.  In Vim, use `:%s,"url":".[^"]*,&index.html,`
+
+That's awkward.  Should have read the 5 scenarios from the database or from item.php.  To fix later.
+
+Well, that seems to do the trick!  The maps are finally loading, and apparently no more errors in the Chrome DevTools console!
