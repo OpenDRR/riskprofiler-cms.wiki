@@ -8,7 +8,7 @@ See https://github.com/OpenDRR/riskprofiler-cms/blob/main/bin/fix-website-for-st
 ## TODO
 
 - [ ] Rename the script
-- [ ] Instead of fetching from HabitatSeven's demo site, copy them from local Git repo instead, and perhaps even interpret the PHP locally.
+- [ ] Instead of fetching from HabitatSeven's demo site, copy them from local Git repo instead, and perhaps even interpret the PHP locally.  (or just fetch from the local webserver at <http://riskprofiler.demo/>?)
 - [ ] Rename my fake .php files to .html
 
 ## Troubleshooting
