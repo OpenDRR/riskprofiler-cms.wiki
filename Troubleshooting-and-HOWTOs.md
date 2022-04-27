@@ -256,12 +256,38 @@ TODO:
 
 ### Checking if WordPress can make requests to itself from `172.27.0.4`: Not a valid url
 
-Run `docker exec -it riskprofiler-cms_wordpress_1 /bin/bash`, and append the following line to /etc/hosts
+One-time manual workaround: Run `docker exec -it riskprofiler-cms_wordpress_1 /bin/bash`, and append the following line to /etc/hosts
 ```
 172.27.0.4    riskprofiler.demo
 ```
 
-TODO: Automate it
+Alternatively, add something like
+
+```yaml
+    extra_hosts:
+      - "localhost:172.18.0.1"
+      - "riskprofiler.demo:172.18.0.1"
+```
+
+to the `wordpress` service section in docker-compose.yml.
+
+It is difficult to automate though because the IP address is apparently assigned randomly by Docker’s internal DNS (just a random guess, I don’t know how all these work internally).
+
+Fortunately, there is a better way that Docker Compose provides, and that is the use of network aliases like this:
+
+```yaml
+    networks:
+      default:
+        aliases:
+          - riskprofiler.demo
+```
+
+See:
+
+* <https://docs.docker.com/compose/compose-file/#networks-top-level-element>
+* <https://docs.docker.com/compose/compose-file/#networks>
+
+About the `default` network, see the Docker Compose `networks` section below.
 
 ## Using WP-CLI to run Simply Static with WP-Cron
 
@@ -292,3 +318,128 @@ Q: If a container ever becomes `unhealthy`, does it become `healthy` again?
 
 Notes:
 * Must set version to 3.9
+
+### `networks`
+
+About the `default` network in this example:
+
+```yaml
+    networks:
+      default:
+        aliases:
+          - riskprofiler.demo
+```
+
+the fact that `default` network is built-in (and indeed the _default_) seems to be alluded to in the Docker Compose documentation, and is also seen in some answers on Stack Overflow, but nothing too concrete, or maybe I just haven't looked hard enough.  But there are these assertions found in <https://github.com/docker/compose/blob/v2/pkg/e2e/compose_test.go>
+
+```go
+		res = c.RunDockerCmd("network", "ls")
+		res.Assert(t, icmd.Expected{Out: projectName + "_default"})
+...
+		res = c.RunDockerCmd("network", "inspect", projectName+"_default")
+		res.Assert(t, icmd.Expected{Out: `"com.docker.compose.network": "default"`})
+```
+
+#### `docker network ls`
+
+```console
+$ docker network ls
+NETWORK ID     NAME                       DRIVER    SCOPE
+d1aa8a1921e0   bridge                     bridge    local
+53e7bd7c1602   docker_gwbridge            bridge    local
+c4b8be809039   host                       host      local
+de3b50f1864f   none                       null      local
+ee6e4f3d17f9   riskprofiler-cms_default   bridge    local
+```
+
+#### `docker network inspect riskprofiler-cms_default`
+
+```json
+[
+    {
+        "Name": "riskprofiler-cms_default",
+        "Id": "ee6e4f3d17f9c8817e8ef558535290ee6a09e846c9b9ddb06ab281f9235ed2ba",
+        "Created": "2022-04-25T13:41:16.907413305-06:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "076d64aaf35f2011bb750345ce5f7fc0121966fa2a9b68ca0c231578c8fa6ce2": {
+                "Name": "riskprofiler-cms_wpcli_1",
+                "EndpointID": "2463b785022c6374e1374fbfe9ac3822a76e837a3f7c4025b7b536269e3bcdb3",
+                "MacAddress": "02:42:ac:12:00:05",
+                "IPv4Address": "172.18.0.5/16",
+                "IPv6Address": ""
+            },
+            "83773a1c74348b97fa8f14d401afdcb0e62de1956faffa0ae08b90bc6a33d1ef": {
+                "Name": "riskprofiler-cms_wordpress_1",
+                "EndpointID": "1ea828ac0eddb9a068edf450af4cf494fcbf995684c9ec3a5d37005178d45afa",
+                "MacAddress": "02:42:ac:12:00:04",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            },
+            "a7192b91cde456bd86e52d1aea754616536ff09ac6e3693a94134b8f223d2bf4": {
+                "Name": "riskprofiler-cms_pma_1",
+                "EndpointID": "17da91fb631c8b6ad9bfdd92a06966234c15a63ffb3371ee6c84db12d29817e3",
+                "MacAddress": "02:42:ac:12:00:03",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "c024e5570dcc06825a521b5e39f9ad975c34f577389c17db6cedc962d8718618": {
+                "Name": "riskprofiler-cms_db_1",
+                "EndpointID": "d90acef8a4efc64e7c77365405ee71af80226dc7f4a01d23579afdd12fca835c",
+                "MacAddress": "02:42:ac:12:00:02",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.network": "default",
+            "com.docker.compose.project": "riskprofiler-cms",
+            "com.docker.compose.version": "2.0.0"
+        }
+    }
+]
+```
+
+#### `docker inspect riskprofiler-cms_wordpress_1`
+
+Excerpt:
+
+```json
+        "NetworkSettings": {
+            "Networks": {
+                "riskprofiler-cms_default": {
+                    "IPAMConfig": {},
+                    "Links": [
+                        "riskprofiler-cms_db_1:riskprofiler-cms_db_1",
+                        "riskprofiler-cms_db_1:db_1"
+                    ],
+                    "Aliases": [
+                        "riskprofiler-cms_wordpress_1",
+                        "wordpress",
+                        "riskprofiler.demo",
+                        "83773a1c7434"
+                    ],
+                }
+            }
+        }
+```
