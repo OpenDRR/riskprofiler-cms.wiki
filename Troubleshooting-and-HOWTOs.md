@@ -303,12 +303,16 @@ wp_archive_creation_job_cron
 
 ### `command`
 
-* https://docs.docker.com/compose/compose-file/compose-file-v3/#command
+* https://docs.docker.com/compose/compose-file/#command
 * See also https://docs.docker.com/engine/reference/builder/#cmd
+
+### `environment`
+
+* https://docs.docker.com/compose/compose-file/#environment
 
 ### `healthcheck`
 
-* https://docs.docker.com/compose/compose-file/compose-file-v3/#healthcheck
+* https://docs.docker.com/compose/compose-file/#healthcheck
 * https://docs.docker.com/engine/reference/builder/#healthcheck
 
 Q: If a container ever becomes `unhealthy`, does it become `healthy` again?
