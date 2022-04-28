@@ -299,6 +299,24 @@ wp cron event list
 
 wp_archive_creation_job_cron
 
+
+## failed to open stream: Is a directory
+
+```
+wpcli_1      | [28-Apr-2022 17:49:01 UTC] PHP Warning:  file_put_contents(/tmp/simply-static/static-files/simply-static-1-1651168124/): failed to open stream: Is a directory in /var/www/html/site/assets/plugins/simply-static/src/class-ss-url-extractor.php on line 140
+wpcli_1      | Warning: file_put_contents(/tmp/simply-static/static-files/simply-static-1-1651168124/): failed to open stream: Is a directory in /var/www/html/site/assets/plugins/simply-static/src/class-ss-url-extractor.php on line 140
+wpcli_1      | [28-Apr-2022 17:49:01 UTC] PHP Warning:  file_put_contents(/tmp/simply-static/static-files/simply-static-1-1651168124/): failed to open stream: Is a directory in /var/www/html/site/assets/plugins/simply-static/src/class-ss-url-extractor.php on line 140
+wpcli_1      | Warning: file_put_contents(/tmp/simply-static/static-files/simply-static-1-1651168124/): failed to open stream: Is a directory in /var/www/html/site/assets/plugins/simply-static/src/class-ss-url-extractor.php on line 140
+```
+
+## failed to open stream: Permission denied
+
+```
+[28-Apr-2022 16:56:48 UTC] PHP Warning:  error_log(/var/www/html/site/assets/plugins/simply-static/debug.txt): failed to open stream: Permission denied in /var/www/html/site/assets/plugins/simply-static/src/class-ss-util.php on line 133
+Warning: error_log(/var/www/html/site/assets/plugins/simply-static/debug.txt): failed to open stream: Permission denied in /var/www/html/site/assets/plugins/simply-static/src/class-ss-util.php on line 133
+```
+
+
 ## Docker Compose
 
 ### `command`
