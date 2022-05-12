@@ -8,9 +8,9 @@
 - [ ] Loads without long delay
 - [ ] Quick links all work as expected
 - [ ] Earthquake Scenarios Section/links functional
-- [ ] Probabilistic Risks Section/links fucntional
-- [ ] Training Section/links fucntional
-- [ ] Downloads Section/links fucntional
+- [ ] Probabilistic Risks Section/links functional
+- [ ] Training Section/links functional
+- [ ] Downloads Section/links functional
 
 ## Footer
 - [ ] All links functional
