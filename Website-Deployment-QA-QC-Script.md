@@ -40,13 +40,19 @@
            * Check All plots at CSD and Sauid Scale
 
 # Probabilistic Risks
-- [ ]
+    - [ ] Landing page loads
+    - [ ] Map at P/T scale loads
+    - [ ] Zoom into CSD loads and is performant
 
 # Training
+   - [ ] Training content populated
 
 # Download
 
 # About
+- [ ] About content populated
+- [ ] All links function as expected
 
 # Contact Us
+- [ ] Contact content populated and up to date
 
