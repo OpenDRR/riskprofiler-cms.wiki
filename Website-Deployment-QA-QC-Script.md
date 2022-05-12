@@ -1,5 +1,5 @@
 # HomePage
-- [ ]
+- [x]
 
 # Earthquake Scenarios
 - [ ]
