@@ -58,3 +58,17 @@
 # Contact Us
 - [ ] Contact content populated and up to date
 
+# Repeat For French Language Website Version
+
+# Check Accessibility via LightHouse
+
+# Check Mandatory Feature issues in repo
+- [ ]
+
+# Test for WCAG AA Compliance
+- [ ] check pro-grammatically 
+- [ ] standards are changing
+
+# Check Mobile Layout and Responsiveness
+
+# Create GitHub actions automation
