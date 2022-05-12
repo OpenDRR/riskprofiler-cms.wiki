@@ -1,4 +1,6 @@
-# HomePage
+# Home Page
+- [ ]  Check ouput logs from 'linkchecker'
+
 ## Header
 - [ ] All links functional
 
