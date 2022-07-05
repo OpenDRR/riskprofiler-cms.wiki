@@ -4,6 +4,15 @@
 ## Header
 - [ ] All links functional
 - Comments:
+- don't need period at end of title "Risk Profiler"
+- Probabilistic Risks tab goes to correct page but white tab doesn't change. Should be white rectangle/tab around text in header
+- Training link goes to empty page
+- Download link goes to correct page but descriptive text on page is NOT in English (nor French)
+- On the About page: I think text "About the Project" should be same size as "About Earthquake Scenarios"
+- link for "Learn more about the national earthquake risk assessment" stays on same page
+- In About Earthquake Scenarios section: slight change in punctuation; change to "Scenarios are defined by a magnitude, location, _and_ fault type, and are developed ..."
+- the links for "learn more about earthquake scenarios" and "learn more about probabilistic risk" go to the map pages. To me "learn more about" would go to another website with more detailed explanation of these terms. Is this what you want - might not be necessary since the terms are defined/explained on that page. However if you mean for the links to go to the risk profiles map pages, then may I suggest changing the wording to "View the earthquake scenarios" and "view the probabilistic risk" 
+
 
 ## Body 
 - [ ] Loads without long delay
