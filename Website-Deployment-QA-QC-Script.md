@@ -45,9 +45,8 @@
 - Comments: Contact page info needs to be completed
 
 # Earthquake Scenarios
-* Overall comments: 
 - Shakemap doesn't appear at zoomed-in scale for any scenario (missing 1km maps?)
-- not sure what hexagon size is showing (doesn't look like either 1km or 5km to me, based on background map); hexagon size doesn't appear to change as you zoom out
+- not sure what hexagon size is showing (doesn't look like either 1km or 5km to me, based on background map); hexagon size doesn't appear to change as you zoom out (hexagons are warped due to map projection but that's okay)
 - IMPORTANT: text in title says "units in g", caption with mouse scroll says "%g" which is wrong, legend along bottom has values in %g (this mix up is probably because the legend I made for the hex maps says %g but the maps is in g) This needs to be fixed. 
 - when viewing Retrofit maps, the title and legend colours/values do NOT change when map selection changes; sometimes the new map selection is all one colour; when you turn off Retrofit then the map/title/legend/values change to correct values
 - when changing from a Retrofit map back to the Shakemap, you get one colour and can't turn off Retrofit; have to go back to one of the results maps then turn off Retrofit, then got to Shakemap 
@@ -120,6 +119,9 @@
 - [ ] Contact content populated and up to date
 
 # Repeat For French Language Website Version
+- have not yet checked much on French version
+- on Scenarios page, hit Explorer and map does not load; "loading scenario" never ends
+- on Probabilistic page, hit View Details and information does not load; loading circle does not stop
 
 # Check Accessibility via LightHouse
 
