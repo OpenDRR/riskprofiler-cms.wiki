@@ -25,6 +25,10 @@
 ## Body 
 - [ ] Loads without long delay
 - [ ] Quick links all work as expected
+- Comments: 
+- Probabilistic link goes to map page instead of main Probabilistic page
+- Training link goes empty page
+- Download link goes to correct page but text is not in English
 - [ ] Earthquake Scenarios Section/links functional
 - [ ] Probabilistic Risks Section/links functional
 - [ ] Training Section/links functional
