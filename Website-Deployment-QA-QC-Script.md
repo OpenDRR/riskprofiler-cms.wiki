@@ -37,14 +37,23 @@
 - typo: " ... obtain the earthqauke risk information ..." 
 - Why are there multiple images? There are 5 training options so there should only be 5 images/boxes. And can the boxes be displayed/sized so that all 5 can be seen at once. Can these be displayed in order of significance (as I see it) to the Risk Profiler? Intro to Scenarios should be first. 
 - [ ] Downloads Section/links functional
-- Comments:
+- Link goes to correct page but text not in English
 
 ## Footer
 - [ ] All links functional
-- Comments:
+- Comments: Contact page info needs to be completed
 
 # Earthquake Scenarios
 * Overall comments: 
+- Shakemap doesn't appear at zoomed-in scale for any scenario (missing 1km maps?)
+- not sure what hexagon size is showing (doesn't look like either 1km or 5km to me, based on background map); hexagon size doesn't appear to change as you zoom out
+- IMPORTANT: text in title says "units in g", caption with mouse click says "%g" which is wrong, legend along bottom has values in %g 
+- when viewing Retrofit maps, the title and legend colours/values do NOT change when map selection changes; sometimes the new map selection is all one colour; when you turn off Retrofit then the map/title/legend/values change to correct values
+- when changing from a Retrofit map back to the Shakemap, you get one colour and can't turn off Retrofit; have to go back to one of the results maps then turn off Retrofit, then got to Shakemap 
+- when viewing Retrofit, the tables are a bit slow to change 
+- may need to check the values for the retrofit charts; for example for the Cascadia scenario there are many more people in the non-retrofit Design Level chart (18,456) than in the retrofit Design Level chart (8,184)
+- in Design Level chart, it is difficult to differentiate between the red (high code) and orange (moderate code)
+- also in Design Level chart, the number of buildings decreases for the Retrofit chart; this doesn't make sense; should be same number of buildings and more high code and fewer of the other codes
 
 * Cascadia Interface Best Fault
     - [ ] Shakemap Hexgrid loads 5km & 1km
