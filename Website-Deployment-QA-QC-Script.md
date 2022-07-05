@@ -36,7 +36,7 @@
 - the Explore button goes directly to a map instead of to the main Probabilistic page
 - [ ] Training Section/links functional
 - typo: " ... obtain the earthqauke risk information ..." 
-- Why are there multiple images? There are 5 training options so there should only be 5 images/boxes. And can the boxes be displayed/sized so that all 5 can be seen at once. Can these be displayed in order of significance (as I see it) to the Risk Profiler? Intro to Scenarios should be first. 
+- Why are there multiple images? There are 5 training options so there should only be 5 images/boxes. And can the boxes be displayed/sized/rearranged so that all 5 can be seen at once. Can these be displayed in order of significance (as I see it) to the Risk Profiler? Intro to Scenarios should be first. 
 - [ ] Downloads Section/links functional
 - Link goes to correct page but text not in English
 
