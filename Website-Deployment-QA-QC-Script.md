@@ -51,9 +51,8 @@
 - when viewing Retrofit maps, the title and legend colours/values do NOT change when map selection changes; sometimes the new map selection is all one colour; when you turn off Retrofit then the map/title/legend/values change to correct values
 - when changing from a Retrofit map back to the Shakemap, you get one colour and can't turn off Retrofit; have to go back to one of the results maps then turn off Retrofit, then got to Shakemap 
 - when viewing Retrofit, the tables are a bit slow to change 
-- may need to check the values for the retrofit charts; for example for the Cascadia scenario there are many more people in the non-retrofit Design Level chart (18,456) than in the retrofit Design Level chart (8,184)
-- also in Design Level chart, the number of buildings decreases for the Retrofit chart; this doesn't make sense; should be same number of buildings and more high code and fewer of the other codes
-- --> Oh, I'm reading this incorrectly, the values in the charts are ONLY for that particular map (such as First Aid injuries) 
+- may need to check the values for the retrofit charts; for example for the Cascadia scenario there are many more people in the non-retrofit Design Level chart (18,456) than in the retrofit Design Level chart (8,184) --> Oh, I'm reading this incorrectly, the values in the charts are ONLY for that particular map (such as First Aid injuries) 
+- also in Design Level chart, the number of buildings decreases for the Retrofit chart; this doesn't make sense; should be same number of buildings and more high code and fewer of the other codes 
 - in Design Level chart, it is difficult to differentiate between the red (high code) and orange (moderate code)
 - need to say somewhere what the polygons represent in the results maps: Census Sub-divisions and Census blocks?
 - perhaps need to say somewhere the definitions of slight, moderate, extreme, and complete damage level? 
