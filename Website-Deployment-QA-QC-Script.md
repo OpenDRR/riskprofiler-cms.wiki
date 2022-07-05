@@ -23,6 +23,7 @@
 - Contact page incomplete
 
 ## Body 
+- why have a "Get Started" button? It doesn't go anywhere and there are already Quick Links on the page
 - [ ] Loads without long delay
 - [ ] Quick links all work as expected
 - Comments: 
@@ -47,7 +48,7 @@
 * Overall comments: 
 - Shakemap doesn't appear at zoomed-in scale for any scenario (missing 1km maps?)
 - not sure what hexagon size is showing (doesn't look like either 1km or 5km to me, based on background map); hexagon size doesn't appear to change as you zoom out
-- IMPORTANT: text in title says "units in g", caption with mouse click says "%g" which is wrong, legend along bottom has values in %g 
+- IMPORTANT: text in title says "units in g", caption with mouse scroll says "%g" which is wrong, legend along bottom has values in %g (this mix up is probably because the legend I made for the hex maps says %g but the maps is in g) This needs to be fixed. 
 - when viewing Retrofit maps, the title and legend colours/values do NOT change when map selection changes; sometimes the new map selection is all one colour; when you turn off Retrofit then the map/title/legend/values change to correct values
 - when changing from a Retrofit map back to the Shakemap, you get one colour and can't turn off Retrofit; have to go back to one of the results maps then turn off Retrofit, then got to Shakemap 
 - when viewing Retrofit, the tables are a bit slow to change 
@@ -69,7 +70,7 @@
     - [ ] Fatalities, Damage, Dollars
            * Check All plots at CSD and SAUID Scale
 - "Georgia Strait Rupture Scenarios using the ..." Is Scenarios supposed to be plural? 
-- where is information for the Cassidy et al reference shown? 
+- where is information for the Cassidy et al reference? 
 
 * Leech River Full Fault
     - [ ] Shakemap Hexgrid loads 5km & 1km
@@ -85,7 +86,7 @@
     - [ ] Shakemap Hexgrid loads 5km & 1km 
     - [ ] Fatalities, Damage, Dollars
            * Check All plots at CSD and SAUID Scale
-- where is the information for the two cited references shown 
+- where is the information for the two cited references?
 - took longer to load Results maps than for other Scenarios 
 
 # Probabilistic Risks
@@ -93,7 +94,7 @@
 - [ ] Map at P/T scale loads
 - [ ] Zoom into CSD loads and is performant
 - "Search Communities" doesn't work; type in community name and circle goes round and round
-- can't get rid of View Details window on left 
+- can't get rid of View Details window on left; can you add an x button?
 - classes in legend on bottom are nonsense: 0-0 people, 0-0 people, 0-0 people, 0-1 people, 1-1 people
 - when on a probabilistic map, the Back button goes to the Scenarios page not back to the Probabilistic Risks main page
 - on several of the buildings maps, the city names are doubled
@@ -108,8 +109,8 @@
 # Download
 - [ ] All links function as expected
 - Descriptive text is not in English
-- links appear to go to correct page
-- can you put the Description closer to the top of the download list, perhaps between the recurrence rate and the cost? 
+- links appear to go to correct page; I have not actually tried to download the data
+- On the View Repository pages, can you put the "Description" closer to the top of the download list, perhaps between the recurrence rate and the cost? 
 
 # About
 - [ ] About content populated
