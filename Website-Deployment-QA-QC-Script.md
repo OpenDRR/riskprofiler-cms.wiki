@@ -52,8 +52,12 @@
 - when changing from a Retrofit map back to the Shakemap, you get one colour and can't turn off Retrofit; have to go back to one of the results maps then turn off Retrofit, then got to Shakemap 
 - when viewing Retrofit, the tables are a bit slow to change 
 - may need to check the values for the retrofit charts; for example for the Cascadia scenario there are many more people in the non-retrofit Design Level chart (18,456) than in the retrofit Design Level chart (8,184)
-- in Design Level chart, it is difficult to differentiate between the red (high code) and orange (moderate code)
 - also in Design Level chart, the number of buildings decreases for the Retrofit chart; this doesn't make sense; should be same number of buildings and more high code and fewer of the other codes
+- --> Oh, I'm reading this incorrectly, the values in the charts are ONLY for that particular map (such as First Aid injuries) 
+- in Design Level chart, it is difficult to differentiate between the red (high code) and orange (moderate code)
+- need to say somewhere what the polygons represent in the results maps: Census Sub-divisions and Census blocks?
+- perhaps need to say somewhere the definitions of slight, moderate, extreme, and complete damage level? 
+- Refresh button often takes you back to Scenario Selection page instead of refreshing the Explore page
 
 * Cascadia Interface Best Fault
     - [ ] Shakemap Hexgrid loads 5km & 1km
@@ -64,6 +68,8 @@
     - [ ] Shakemap Hexgrid loads 5km & 1km
     - [ ] Fatalities, Damage, Dollars
            * Check All plots at CSD and SAUID Scale
+- "Georgia Strait Rupture Scenarios using the ..." Is Scenarios supposed to be plural? 
+- where is information for the Cassidy et al reference shown? 
 
 * Leech River Full Fault
     - [ ] Shakemap Hexgrid loads 5km & 1km
@@ -79,6 +85,8 @@
     - [ ] Shakemap Hexgrid loads 5km & 1km 
     - [ ] Fatalities, Damage, Dollars
            * Check All plots at CSD and SAUID Scale
+- where is the information for the two cited references shown 
+- took longer to load Results maps than for other Scenarios 
 
 # Probabilistic Risks
 - [ ] Landing page loads
