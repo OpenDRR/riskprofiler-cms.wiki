@@ -57,7 +57,7 @@
 - in Design Level chart, it is difficult to differentiate between the red (high code) and orange (moderate code)
 - need to say somewhere what the polygons represent in the results maps: Census Sub-divisions and Census blocks?
 - perhaps need to say somewhere the definitions of slight, moderate, extreme, and complete damage level? 
-- Refresh button often takes you back to Scenario Selection page instead of refreshing the Explore page
+- Refresh button takes you back to Scenario Selection page instead of refreshing the Explore page
 
 * Cascadia Interface Best Fault
     - [ ] Shakemap Hexgrid loads 5km & 1km
@@ -92,7 +92,12 @@
 - [ ] Landing page loads
 - [ ] Map at P/T scale loads
 - [ ] Zoom into CSD loads and is performant
-
+- "Search Communities" doesn't work; type in community name and circle goes round and round
+- can't get rid of View Details window on left 
+- classes in legend on bottom are nonsense: 0-0 people, 0-0 people, 0-0 people, 0-1 people, 1-1 people
+- when on a probabilistic map, the Back button goes to the Scenarios page not back to the Probabilistic Risks main page
+- on several of the buildings maps, the city names are doubled
+- because there are so many polygons in the Lower Mainland area, perhaps would be good to add the postal code to the title in the View Details window (example "Vancouver (V6B)") 
 # Training
 - [ ] Training content populated
 
