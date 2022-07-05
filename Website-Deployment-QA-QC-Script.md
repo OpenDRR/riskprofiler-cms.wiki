@@ -98,11 +98,18 @@
 - when on a probabilistic map, the Back button goes to the Scenarios page not back to the Probabilistic Risks main page
 - on several of the buildings maps, the city names are doubled
 - because there are so many polygons in the Lower Mainland area, perhaps would be good to add the postal code to the title in the View Details window (example "Vancouver (V6B)") 
+- Is Loss Exceedance box supposed to be blank?
+- Suggestion: Is it possible to choose other maps when on the map page? Instead of having to hit X and go back to the main Probabilistic Risks page, could there be a dropdown selection list from the "Probabilistic Risks >" header just above the map? 
+
 # Training
 - [ ] Training content populated
+- No content on training links 
 
 # Download
 - [ ] All links function as expected
+- Descriptive text is not in English
+- links appear to go to correct page
+- can you put the Description closer to the top of the download list, perhaps between the recurrence rate and the cost? 
 
 # About
 - [ ] About content populated
