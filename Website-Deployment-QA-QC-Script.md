@@ -1,6 +1,6 @@
 # Home Page
 - [ ]  Check ouput logs from 'linkchecker'
-
+- don't know that this means
 ## Header
 - [ ] All links functional
 - Comments:
@@ -24,7 +24,8 @@
 
 ## Body 
 - why have a "Get Started" button? It doesn't go anywhere and there are already Quick Links on the page
-- [ ] Loads without long delay
+- [ ] Loads without long delay 
+- yes
 - [ ] Quick links all work as expected
 - Comments: 
 - Earthquake Scenario link goes to correct page
@@ -32,6 +33,7 @@
 - Training link goes empty page
 - Download link goes to correct page but text is not in English
 - [ ] Earthquake Scenarios Section/links functional
+- all works okay
 - [ ] Probabilistic Risks Section/links functional
 - the Explore button goes directly to a map instead of to the main Probabilistic page
 - [ ] Training Section/links functional
@@ -42,7 +44,7 @@
 
 ## Footer
 - [ ] All links functional
-- Comments: Contact page info needs to be completed
+- Contact information needs to be completed
 
 # Earthquake Scenarios
 - Shakemap doesn't appear at zoomed-in scale for any scenario (missing 1km maps?)
@@ -116,6 +118,7 @@
 
 # Contact Us
 - [ ] Contact content populated and up to date
+- Contact information needs to be completed
 
 # Repeat For French Language Website Version
 - have not yet checked much on French version
@@ -123,14 +126,19 @@
 - on Probabilistic page, hit View Details and information does not load; loading circle does not stop
 
 # Check Accessibility via LightHouse
+- don't know what this is
 
 # Check Mandatory Feature issues in repo
 - [ ]
+- don't know what this is
 
 # Test for WCAG AA Compliance
 - [ ] check pro-grammatically 
 - [ ] standards are changing
+- not checked
 
 # Check Mobile Layout and Responsiveness
+- not checked
 
 # Create GitHub actions automation
+- don't know what this is
