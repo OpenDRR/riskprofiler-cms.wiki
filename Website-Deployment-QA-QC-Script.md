@@ -30,7 +30,7 @@
 - Comments: 
 - Earthquake Scenario link goes to correct page
 - Probabilistic Risks link goes to map page instead of main Probabilistic page
-- Training link goes empty page
+- Training link goes to empty page
 - Download link goes to correct page but text is not in English
 - [ ] Earthquake Scenarios Section/links functional
 - all works okay
@@ -48,13 +48,13 @@
 
 # Earthquake Scenarios
 - Shakemap doesn't appear at zoomed-in scale for any scenario (missing 1km maps?)
-- not sure what hexagon size is showing (doesn't look like either 1km or 5km to me, based on background map); hexagon size doesn't appear to change as you zoom out (hexagons are warped due to map projection but that's okay)
+- not sure what hexagon size is showing (doesn't look like either 1km or 5km to me, based on background map but assume it's 5km); hexagon size doesn't appear to change as you zoom out (hexagons are warped due to map projection but that's okay)
 - IMPORTANT: text in title says "units in g", caption with mouse scroll says "%g" which is wrong, legend along bottom has values in %g (this mix up is probably because the legend I made for the hex maps says %g but the maps is in g) This needs to be fixed. 
 - when viewing Retrofit maps, the title and legend colours/values do NOT change when map selection changes; sometimes the new map selection is all one colour; when you turn off Retrofit then the map/title/legend/values change to correct values
 - when changing from a Retrofit map back to the Shakemap, you get one colour and can't turn off Retrofit; have to go back to one of the results maps then turn off Retrofit, then got to Shakemap 
 - when viewing Retrofit, the tables are a bit slow to change 
-- may need to check the values for the retrofit charts; for example for the Cascadia scenario there are many more people in the non-retrofit Design Level chart (18,456) than in the retrofit Design Level chart (8,184) --> Oh, I'm reading this incorrectly, the values in the charts are ONLY for that particular map (such as First Aid injuries) 
-- also in Design Level chart, the number of buildings decreases for the Retrofit chart; this doesn't make sense; should be same number of buildings and more high code and fewer of the other codes 
+- may need to check the values for the retrofit charts; for example for the Cascadia scenario there are many more people in the non-retrofit Design Level chart (18,456) than in the retrofit Design Level chart (8,184) --> Oh, I'm reading this incorrectly, the values in the charts are ONLY for that particular map, such as First Aid injuries, so fewer people have level 1 injuries in the retrofit scenario
+- also in Design Level chart, the number of buildings decreases for the Retrofit chart; this doesn't make sense; should be same number of buildings and more high code and fewer of the other codes?  
 - in Design Level chart, it is difficult to differentiate between the red (high code) and orange (moderate code)
 - need to say somewhere what the polygons represent in the results maps: Census Sub-divisions and Census blocks?
 - perhaps need to say somewhere the definitions of slight, moderate, extreme, and complete damage level? 
@@ -93,9 +93,9 @@
 - [ ] Landing page loads
 - [ ] Map at P/T scale loads
 - [ ] Zoom into CSD loads and is performant
-- "Search Communities" doesn't work; type in community name and circle goes round and round
-- can't get rid of View Details window on left; can you add an x button?
-- classes in legend on bottom are nonsense: 0-0 people, 0-0 people, 0-0 people, 0-1 people, 1-1 people
+- "Search Communities" doesn't work; type in community name and circle goes round and round; doesn't finish
+- can't remove View Details window on left; can you add an x button?
+- classes in legend on bottom for injuries are nonsense: 0-0 people, 0-0 people, 0-0 people, 0-1 people, 1-1 people
 - when on a probabilistic map, the Back button goes to the Scenarios page not back to the Probabilistic Risks main page
 - on several of the buildings maps, the city names are doubled
 - because there are so many polygons in the Lower Mainland area, perhaps would be good to add the postal code to the title in the View Details window (example "Vancouver (V6B)") 
@@ -115,6 +115,7 @@
 # About
 - [ ] About content populated
 - [ ] All links function as expected
+- On the About page: I think text "About the Project" should be same size as "About Earthquake Scenarios"
 
 # Contact Us
 - [ ] Contact content populated and up to date
