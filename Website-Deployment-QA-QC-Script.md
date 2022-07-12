@@ -59,6 +59,7 @@
 - need to say somewhere what the polygons represent in the results maps: Census Sub-divisions and Census blocks?
 - perhaps need to say somewhere the definitions of slight, moderate, extreme, and complete damage level? 
 - Refresh button takes you back to Scenario Selection page instead of refreshing the Explore page
+- title of Shakemap needs to be changed to "in units of %g" now that mouse scroll text has changed
 
 * Cascadia Interface Best Fault
     - [ ] Shakemap Hexgrid loads 5km & 1km
