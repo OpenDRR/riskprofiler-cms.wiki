@@ -102,6 +102,9 @@
 - Is Loss Exceedance box supposed to be blank?
 - Suggestion: Is it possible to choose other maps when on the map page? Instead of having to hit X and go back to the main Probabilistic Risks page, could there be a dropdown selection list from the "Probabilistic Risks >" header just above the map? 
 
+- Red X on upper right of Probabilistic main page acting as back arrow - takes you back to the previously viewed page
+- when looking at a Probabilistic map there is no way to look at another one. The black x on the subheader (example: Probabilistic Risks > Buildings with Slight Damage X) goes back to the Prob main/selection page but can't select another map!
+
 # Training
 - [ ] Training content populated
 - No content on training links 
